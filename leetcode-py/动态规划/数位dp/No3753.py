@@ -122,7 +122,6 @@ class Solution:
     
 class Solution:
     def totalWaviness(self, num1: int, num2: int) -> int:
-        # 底值未解决
 
         def digitDP(low, high) -> int:
             if high < 100:
@@ -161,3 +160,56 @@ class Solution:
             return dfs(0, 0, -1, -1, True, True)
         
         return digitDP(num1, num2)
+
+
+class Solution:
+    def totalWaviness(self, num1: int, num2: int) -> int:
+        l_s = list(map(int, str(num1)))
+        h_s = list(map(int, str(num2)))
+        n = len(h_s)
+        diff = n - len(l_s)
+
+        @cache
+        def dfs(
+                i: int, 
+                cnt: int, 
+                last_cmp: int, 
+                last_digit: int, 
+                limit_low: bool, 
+                limit_high: bool
+                ) -> int:
+            
+            if i == n: 
+                return cnt
+            
+            lo = l_s[i - diff] if limit_low and i >= diff else 0
+            hi = h_s[i] if limit_high else 9
+
+            res = 0
+            d = lo
+            # if limit_low and i < diff:
+            #     res = dfs(i + 1, cnt, last_cmp, 0, True, False)
+
+            is_num = not limit_low or i > diff
+            for d in range(d, hi + 1):
+                nx_last_cmp = 0
+                if d > last_digit:
+                    nx_last_cmp = 1
+                elif d < last_digit:
+                    nx_last_cmp = -1
+
+                nx_cnt = cnt
+                if last_cmp * nx_last_cmp < 0:
+                    nx_cnt += 1
+                
+                nx_limit_low = limit_low and d == lo
+                nx_limit_high = limit_high and d == hi
+
+                res += dfs(i + 1, nx_cnt, nx_last_cmp, d, nx_limit_low, nx_limit_high) if is_num \
+                    else dfs(i + 1, cnt, 0, d, nx_limit_low, nx_limit_high)
+
+            return res
+
+        return dfs(0, 0, 0, 0, True, True)
+
+

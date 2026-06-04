@@ -19,3 +19,14 @@ class Solution:
             ans.append((p & q).bit_count())
         return ans
 
+
+
+class Solution:
+    def findThePrefixCommonArray(self, A: List[int], B: List[int]) -> List[int]:
+        res = []
+        c1 = c2 = 0
+        for a, b in zip(A, B):
+            c1 |= 1 << a
+            c2 |= 1 << b
+            res.append((c1 & c2).bit_count())
+        return res
