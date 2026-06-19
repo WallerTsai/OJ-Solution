@@ -33,6 +33,7 @@ class Solution:
 
         return ans
 
+
 class Solution:
     def findTheLongestSubstring(self, s: str) -> int:
         vowel = {'a': 1, 'e': 2, 'i': 4, 'o': 8, 'u': 16}
