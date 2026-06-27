@@ -28,6 +28,7 @@ class Solution:
 
 
 class Solution:
+    # S神
     def zigZagArrays(self, n: int, l: int, r: int) -> int:
         mod = 1000000007
         
