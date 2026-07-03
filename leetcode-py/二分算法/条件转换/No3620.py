@@ -68,6 +68,8 @@ class Solution:
     
 # 以上弱数据更快通过
 
+# 2026年7月3日 以上给hack
+
 class Solution:
     # 二分 + DAG DP
     def findMaxPathScore(self, edges: List[List[int]], online: List[bool], k: int) -> int:
@@ -161,3 +163,48 @@ class Solution:
 
 fun = Solution()
 fun.findMaxPathScore([[0,1,5],[1,3,10],[0,2,3],[2,3,4]], [True,True,True,True], 10)
+
+
+# 2026年7月3日
+
+
+class Solution:
+    def findMaxPathScore(self, edges: List[List[int]], online: List[bool], k: int) -> int:
+        n = len(online)
+        
+        g = defaultdict(list)
+        mx_w = -1
+        for u, v, w in edges:
+            if online[u] and online[v]:
+                g[u].append((v, w))
+                if u == 0:
+                    mx_w = max(mx_w, w) 
+
+        def check(lower: int):
+
+            @cache
+            def dfs(x: int) -> int:
+                if x == n - 1:
+                    return 0
+                
+                res = inf
+                for y, w in g[x]:
+                    if w >= lower:
+                        res = min(res, dfs(y) + w)
+                return res
+            
+            return dfs(0) <= k
+
+        left, right = 0, mx_w + 1
+        while left < right:
+            mid = (left + right) // 2
+            if check(mid):
+                left = mid + 1
+            else:
+                right = mid
+
+
+        return left - 1
+    
+
+
