@@ -1,0 +1,6 @@
+from itertools import pairwise
+
+
+class Solution:
+    def isAdjacentDiffAtMostTwo(self, s: str) -> bool:
+        return all(abs(int(a) - int(b)) <= 2 for a, b in pairwise(s))
