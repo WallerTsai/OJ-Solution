@@ -64,5 +64,53 @@ class Solution:
                 pre0 = cnt
         return total1 + mx
 
+
+# 2026年7月21日
+class Solution:
+    def maxActiveSectionsAfterTrade(self, s: str) -> int:
+        cnt1 = s.count('1')
+        n = len(s)
+        pre = -inf
+        cnt0 = cur = 0
+        for i, x in enumerate(s):
+            cur += 1
+            if i == n - 1 or x != s[i + 1]:
+                if x == '0':
+                    cnt0 = max(cnt0, pre + cur)
+                    pre = cur
+                cur = 0
+        return cnt0 + cnt1
+
+
+class Solution:
+    # leetcode 官方
+    # 分组循环
+    def maxActiveSectionsAfterTrade(self, s: str) -> int:
+        n = len(s)
+        cnt1 = s.count('1')
+
+        zeroBlocks = []
+        i = 0
+        while i < n:
+            start = i
+
+            while i < n and s[i] == s[start]:
+                i += 1
+                
+            if s[start] == '0':
+                zeroBlocks.append(i - start)
+
+        m = len(zeroBlocks)
+
+        if m < 2:
+            return cnt1
+
+        bestGain = 0 # 最优增量
+        for i in range(m - 1):
+            bestGain = max(bestGain, zeroBlocks[i] + zeroBlocks[i + 1])
+        return cnt1 + bestGain
+        
+
+
 fun = Solution()
 fun.maxActiveSectionsAfterTrade(s="00100111011")
