@@ -1,3 +1,4 @@
+from functools import cache
 from typing import List
 
 
@@ -17,3 +18,20 @@ class Solution:
 
 
 
+# 2026年8月1日
+class Solution:
+    def predictTheWinner(self, nums: List[int]) -> bool:
+        
+        @cache
+        def dfs(i: int, j: int) -> int:
+            if i == j:
+                return nums[i]
+
+            return max(nums[i] - dfs(i + 1, j), nums[j] - dfs(i, j - 1))
+
+        ans = dfs(0, len(nums) - 1)
+        dfs.cache_clear()
+        return ans >= 0
+
+
+# 较难
