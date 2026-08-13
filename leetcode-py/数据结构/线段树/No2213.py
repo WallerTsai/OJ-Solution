@@ -430,3 +430,92 @@ class Solution:
             ans.append(st.all()[0])
             
         return ans
+
+
+
+# 珂朵莉树
+from sortedcontainers import SortedDict, SortedList
+from typing import List
+
+class Solution:
+    def longestRepeating(self, s: str, s2: str, q: List[int]) -> List[int]:
+        s = list(s)
+        n = len(s)
+
+        sd = SortedDict() # pos to length
+        sl = SortedList() # length
+
+        i = 0
+        while i < n:
+            j = i
+            while j < n and s[j] == s[i]:
+                j += 1
+            length = j - i
+            sd[i] = length
+            sl.add(length)
+            i = j
+
+        def split(pos: int):
+            if pos <= 0 or pos >= n:
+                return
+
+            if pos in sd:
+                return
+
+            idx = sd.bisect_right(pos) - 1
+            left, length = sd.peekitem(idx)
+
+            left_len = pos - left
+            right_len =length - left_len
+
+            # update
+            del sd[left]
+            sd[left] = left_len
+            sd[pos] = right_len
+
+            sl.discard(length)
+            sl.add(left_len)
+            sl.add(right_len)
+
+        def merge(pos: int):
+            if pos <= 0 or pos >= n:
+                return
+            
+            if pos not in sd:
+                return
+
+            idx = sd.bisect_left(pos)
+            if idx == 0:
+                return
+
+            left, len1 = sd.peekitem(idx - 1)
+            if s[left] != s[pos]:
+                return
+
+            len2 = sd[pos]
+
+            new_len = len1 + len2
+
+            # update 
+            del sd[pos]
+            sd[left] = new_len
+
+            sl.discard(len1)
+            sl.discard(len2)
+            sl.add(new_len)
+
+
+        ans = []
+        for ch, pos in zip(s2, q):
+            if s[pos] == ch:
+                ans.append(sl[-1])
+                continue
+
+            s[pos] = ch
+            split(pos)
+            split(pos + 1)
+            merge(pos)
+            merge(pos + 1)
+            ans.append(sl[-1])
+
+        return ans
