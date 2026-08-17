@@ -1,5 +1,11 @@
 from typing import List
 
+# 正常情况： arr[i] = i + 1
+# 缺失时候从第一个缺失位置开始时： arr[i] > i + 1
+# 缺失 k 个 arr[i] - (i + 1) = k
+
+# 单独为 k 建立一个线性数组
+# 每当有一个小于等于k的数，也就占了一个位子，那么 k += 1
 class Solution:
     def findKthPositive(self, arr: List[int], k: int) -> int:
         for x in arr:
