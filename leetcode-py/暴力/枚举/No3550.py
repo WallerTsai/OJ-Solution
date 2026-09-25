@@ -1,3 +1,6 @@
+from typing import List
+
+
 class Solution:
     def smallestIndex(self, nums: List[int]) -> int:
         for i, x in enumerate(nums[: 28]):
