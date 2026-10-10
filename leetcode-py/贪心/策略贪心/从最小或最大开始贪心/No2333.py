@@ -212,3 +212,36 @@ fun = Solution()
 res = fun.minSumSquareDiff([7,11,4,19,11,5,6,1,8],[4,7,6,16,12,9,10,2,10],3,6)
 print(res)
 
+
+
+# 2026年10月10日
+class Solution:
+    def minSumSquareDiff(self, nums1: List[int], nums2: List[int], k1: int, k2: int) -> int:
+        # 我犯了一个错误
+        # sorted diff list = [4, 3, 2, 1]， 只有4次机会
+        # 不能直接 将 4 -> 0
+        # 要将4 -> 3, 然后再跟另外一个 3 讨论
+        # case: 4 -> 0 对答案贡献是 16 - 0
+        # case: 4 -> 1, 3 -> 2 对答案贡献却是： 16 - 1 + 9 - 4 = 20
+        diff = [abs(x - y) for x, y in zip(nums1, nums2)]
+        k = k1 + k2
+        if sum(diff) < k:
+            return 0
+
+        diff.sort(reverse=True)
+        diff.append(0)
+
+        ans = sum(pow(x, 2) for x in diff)
+        for i, x in enumerate(diff):
+            j = i + 1
+            c = (x - diff[j]) * (j)
+            if c < k:
+                k -= c
+                ans -= (pow(x, 2) - pow(diff[j], 2)) * j
+            else:
+                d, q = divmod(k, i + 1)
+                ans -= (pow(x, 2) - pow(x - d - 1, 2)) * q
+                ans -= (pow(x, 2) - pow(x - d, 2)) * (i + 1 - q)
+                break
+
+        return ans
