@@ -38,3 +38,6 @@ class Solution:
             return TreeNode(nums[mid],trackback(left, mid), trackback(mid + 1, right))
         
         return trackback(0, len(nums))
+
+
+
