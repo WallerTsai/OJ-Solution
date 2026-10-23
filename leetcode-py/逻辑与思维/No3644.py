@@ -61,3 +61,26 @@ class Solution:
     
 fun = Solution()
 fun.sortPermutation([0,2,3,1])
+
+
+class Solution:
+    def sortPermutation(self, nums: list[int]) -> int:
+        if all(i == x  for i, x in enumerate(nums)): 
+            return 0
+
+        MX = max(nums)
+        ans = (1 << MX.bit_length()) - 1
+        for i, x in enumerate(nums):
+            if i != x:
+                ans &= x
+
+        return ans
+
+
+class Solution:
+    def sortPermutation(self, nums: list[int]) -> int:
+        ans = -1
+        for i, x in enumerate(nums):
+            if i != x:
+                ans &= x
+        return max(ans, 0)
