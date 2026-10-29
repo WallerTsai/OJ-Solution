@@ -32,3 +32,38 @@ class Solution:
                     heappush(h, (max(min_height, heightMap[x][y]), x, y))
                     heightMap[x][y] = -1  # 标记 (x,y) 访问过
         return ans
+
+
+
+class Solution:
+    def trapRainWater(self, heightMap: List[List[int]]) -> int:
+        m, n = len(heightMap), len(heightMap[0])
+
+        hq = []
+        for i in range(m):
+            hq.append((heightMap[i][0], i, 0))
+            hq.append((heightMap[i][n - 1], i, n - 1))
+            heightMap[i][0] = heightMap[i][n - 1] = -1
+
+        for j in range(n):
+            hq.append((heightMap[0][j], 0, j))
+            hq.append((heightMap[m - 1][j], m - 1, j))
+            heightMap[0][j] = heightMap[m - 1][j] = -1
+
+        heapify(hq)
+
+        ans = 0
+        DIR = (1, 0), (0, 1), (-1, 0), (0, -1)
+        while hq:
+            min_height, x, y = heappop(hq)
+            for dx, dy in DIR:
+                nx, ny = x + dx, y + dy
+
+                if nx < 0 or nx >= m or ny < 0 or ny >= n or heightMap[nx][ny] < 0:
+                    continue
+
+                ans += max(min_height - heightMap[nx][ny], 0)
+                heappush(hq, (max(min_height, heightMap[nx][ny]), nx, ny))
+                heightMap[nx][ny] = -1
+
+        return ans
