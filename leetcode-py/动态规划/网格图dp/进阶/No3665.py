@@ -114,3 +114,63 @@ class Solution:
                     f[i + 1][j + 1][0] = f[i][j + 1][1]
                     f[i + 1][j + 1][1] = f[i + 1][j][0]
         return f[m][n][0]
+
+
+
+
+MOD = 1_000_000_007
+class Solution:
+    def uniquePaths(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+
+        # dp[i][j][0]：从左边进入 (i,j) 的路径数
+        # dp[i][j][1]：从上面进入 (i,j) 的路径数
+        dp = [[[0, 0] for _ in range(n + 1)] for _ in range(m + 1)]
+        # dp[0][1][0]= 1 
+        # dp[1][0][1] = 1
+
+        dp[0][0][0]= 1  # 假设从右边进来
+        dp[0][0][1] = 0
+
+        for i in range(m):
+            for j in range(n):
+                if grid[i][j] == 1:
+                    dp[i][j + 1][0] = dp[i][j][1]
+                    dp[i + 1][j][1] = dp[i][j][0]
+                else:
+                    total = dp[i][j][0] + dp[i][j][1]
+                    dp[i][j + 1][0] = dp[i + 1][j][1] = total % MOD
+
+        return sum(dp[m - 1][n - 1])% MOD
+
+
+MOD = 1_000_000_007
+
+class Solution:
+    def uniquePaths(self, grid: List[List[int]]) -> int:
+        m, n = len(grid), len(grid[0])
+
+        if grid[0][0] == 1:
+            return 0
+        if m == 1 and n == 1:
+            return 1
+
+        dp = [[[0, 0] for _ in range(n + 1)] for _ in range(m + 1)]
+
+        if n > 1: dp[0][1][0] = 1
+        if m > 1: dp[1][0][1] = 1
+
+        for i in range(m):
+            for j in range(n):
+                if i == 0 and j == 0:
+                    continue        
+
+                if grid[i][j] == 1:
+                    dp[i][j + 1][0] = dp[i][j][1]
+                    dp[i + 1][j][1] = dp[i][j][0]
+                else:
+                    total = dp[i][j][0] + dp[i][j][1]
+                    dp[i][j + 1][0] = dp[i + 1][j][1] = total % MOD
+
+        return sum(dp[m - 1][n - 1]) % MOD
+    
