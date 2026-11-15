@@ -23,3 +23,12 @@ class Solution:
     def numOfSubarrays(self, arr: List[int]) -> int:
         odd = sum(i & 1 for i in accumulate(arr))
         return odd * (len(arr) - odd + 1) % (10**9 + 7)
+
+
+MOD = 10 ** 9  + 7
+class Solution:
+    def numOfSubarrays(self, arr: List[int]) -> int:
+        odd = sum(x & 1 for x in accumulate(arr))
+        return odd * (len(arr) - odd + 1) % MOD
+
+    
