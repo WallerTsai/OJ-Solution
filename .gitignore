@@ -7,3 +7,35 @@ leetcode-py/*
 .cph/
 template
 space
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# C++
+*.o
+*.obj
+*.exe
+a.out
+*.pdb
+*.ilk
+*.pch
+*.gch
+CMakeCache.txt
+CMakeFiles/
+cmake-build-*/
+build/
+.cache/
+
+# TypeScript / Node.js
+node_modules/
+dist/
+*.tsbuildinfo
+*.js.map
+*.d.ts.map
+.eslintcache
