@@ -1,0 +1,7 @@
+[workspace]
+name = "oj-solutions"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[environments.oj.dependencies]
+gxx_win-64 = "==16.2.0"

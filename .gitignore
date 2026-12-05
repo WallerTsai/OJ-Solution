@@ -7,6 +7,7 @@ leetcode-py/*
 .cph/
 template
 space
+/.pixi/
 
 # Python
 __pycache__/
