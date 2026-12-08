@@ -27,6 +27,9 @@ class Solution:
         return li[::-1]
 
 
+# 边版：每条边递归处理后，记这条边 ： No2097
+# 点版：每次调用退出前，记这个点 : 本题
+
 
 class Solution:
     def findItinerary(self, tickets: list[list[str]]) -> list[str]:
