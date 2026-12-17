@@ -1,3 +1,4 @@
+from functools import cache
 from math import inf
 from typing import List
 
@@ -77,3 +78,18 @@ class Solution:
         ans = max(ans, left[-1])
     
         return ans
+
+
+
+class Solution:
+    def maximumSum(self, arr: list[int]) -> int:
+
+        @cache
+        def dfs(i: int , j: int) -> int:
+            if i < 0:
+                return -inf
+            if j == 0:
+                return max(dfs( i - 1, 0) + arr[i], arr[i] )
+            return max(dfs(i - 1, 1) + arr[i], dfs(i - 1, 0))        
+
+        return max(max(dfs(i, 0), dfs(i, 1)) for i in range(len(arr)))

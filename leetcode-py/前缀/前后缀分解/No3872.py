@@ -209,3 +209,53 @@ class Solution:
 
 print(Solution().longestArithmetic([9,7,5,10,1]))
 print(Solution().longestArithmetic([1,2,6,7]))
+
+
+
+
+# 2026年12月17日
+class Solution:
+    def longestArithmetic(self, nums: List[int]) -> int:
+        n = len(nums)
+
+        pre = [0] * n
+        pre[0] = 1
+        pre[1] = 2
+        for i in range(2, n):
+            if nums[i - 2] + nums[i] == nums[i - 1] * 2: 
+                pre[i] = pre[i - 1] + 1
+            else:
+                pre[i] = 2
+
+        suf = [0] * n
+        suf[-1] = 1
+        suf[-2] = 2
+        for i in range(n - 3, -1, -1):
+            if nums[i + 2] + nums[i] == nums[i + 1] * 2: 
+                suf[i] = suf[i + 1] + 1
+            else:
+                suf[i] = 2
+
+        # 不改
+        ans = max(pre)
+        if ans == n: return ans
+        
+        # 在最好的情况下随便改一个
+        ans = ans + 1
+        if ans == n: return ans
+        # 考虑衔接的情况
+        for i in range(1, n - 1):
+            diff = nums[i + 1] - nums[i - 1]
+            if diff % 2: continue
+
+            check_left = i > 1 and nums[i - 1] - nums[i - 2] == diff // 2
+            check_right = i < n - 2 and nums[i + 2] - nums[i + 1] == diff // 2
+
+            if check_left and check_right:
+                ans = max(ans, pre[i - 1] + 1 + suf[i + 1])
+            elif check_left:
+                ans = max(ans, pre[i - 1] + 2)
+            elif check_right:
+                ans = max(ans, suf[i + 1] + 2)
+
+        return ans

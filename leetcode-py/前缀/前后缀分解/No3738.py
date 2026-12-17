@@ -183,3 +183,33 @@ class Solution:
                 pre = 1
 
         return min(ans, n)
+
+
+# 2026年12月16日
+class Solution:
+    def longestSubarray(self, nums: List[int]) -> int:
+        n = len(nums)
+        dp = [[0, 0] for _ in range(n)]
+        dp[0] = [1, 1]
+
+        ans = 1
+        for i in range(1, n):
+            if nums[i - 1] <= nums[i]:
+                dp[i][0] = dp[i - 1][0] + 1
+                dp[i][1] = dp[i - 1][1] + 1
+
+            if nums[i - 1] > nums[i]:
+                dp[i][0] = 1
+
+            if i >= 2 and nums[i - 2] <= nums[i]:
+                dp[i][1] = max(dp[i][1], dp[i - 2][0] + 2)
+            else:
+                dp[i][1] = max(dp[i][1], 2)
+
+            ans = max(ans, dp[i - 1][0] + 1, dp[i][1])
+
+        return ans
+
+
+        
+    
